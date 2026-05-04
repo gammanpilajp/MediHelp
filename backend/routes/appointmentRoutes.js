@@ -4,17 +4,20 @@ const {
   createAppointment, getAllAppointments, getMyAppointments,
   getDoctorAppointments, getAppointmentById,
   updateAppointmentStatus, addAppointmentNotes, cancelAppointment,
+  updateAppointment, getBookedSlots
 } = require('../controllers/appointmentController');
 const { protect, adminOnly, doctorOrAdmin } = require('../middleware/authMiddleware');
 
 // All routes are protected
 router.use(protect);
 
-router.post('/', createAppointment);
+router.post('/book', createAppointment);
+router.get('/booked-slots', getBookedSlots);
 router.get('/', adminOnly, getAllAppointments);
 router.get('/my', getMyAppointments);
 router.get('/doctor/:id', doctorOrAdmin, getDoctorAppointments);
 router.get('/:id', getAppointmentById);
+router.put('/:id', updateAppointment);
 router.put('/:id/status', doctorOrAdmin, updateAppointmentStatus);
 router.put('/:id/notes', doctorOrAdmin, addAppointmentNotes);
 router.delete('/:id', cancelAppointment);
