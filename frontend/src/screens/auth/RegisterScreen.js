@@ -1,11 +1,21 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 const RegisterScreen = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.safe}>
+      <View style={styles.topBar}>
+        <TouchableOpacity 
+          style={styles.backButtonInline} 
+          onPress={() => navigation.goBack()}
+          activeOpacity={0.7}
+        >
+          <Ionicons name="chevron-back" size={24} color="#4F46E5" />
+          <Text style={styles.backButtonTextInline}>Back</Text>
+        </TouchableOpacity>
+      </View>
       <View style={styles.container}>
         <View style={styles.header}>
           <Text style={styles.title}>Join MediHelp</Text>
@@ -49,6 +59,24 @@ const RegisterScreen = ({ navigation }) => {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#F3F4F6' },
+  topBar: {
+    height: 50,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 8,
+  },
+  backButtonInline: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 8,
+    paddingHorizontal: 8,
+  },
+  backButtonTextInline: {
+    color: '#4F46E5',
+    fontSize: 16,
+    fontWeight: '600',
+    marginLeft: -4,
+  },
   container: { flex: 1, padding: 24, justifyContent: 'center' },
   header: { alignItems: 'center', marginBottom: 40 },
   title: { fontSize: 32, fontWeight: '800', color: '#1F2937' },

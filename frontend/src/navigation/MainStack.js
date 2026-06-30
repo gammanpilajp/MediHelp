@@ -2,7 +2,8 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, Text, Platform } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 import { useAuth } from '../context/AuthContext';
 import DoctorListScreen from '../screens/doctor/DoctorListScreen';
@@ -41,6 +42,29 @@ import ProfileScreen from '../screens/auth/ProfileScreen';
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
+const CustomHeaderBackButton = () => {
+  const navigation = useNavigation();
+  if (!navigation.canGoBack()) return null;
+
+  return (
+    <TouchableOpacity
+      onPress={() => navigation.goBack()}
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingVertical: 8,
+        paddingLeft: 4,
+        paddingRight: 12,
+        marginLeft: Platform.OS === 'ios' ? -8 : -4,
+      }}
+      activeOpacity={0.7}
+    >
+      <Ionicons name="chevron-back" size={26} color="#FFFFFF" />
+      <Text style={{ color: '#FFFFFF', fontSize: 17, marginLeft: -4, fontWeight: '500' }}>Back</Text>
+    </TouchableOpacity>
+  );
+};
+
 const screenOptions = {
   headerStyle: {
     backgroundColor: '#4F46E5',
@@ -50,6 +74,8 @@ const screenOptions = {
     fontWeight: '700',
     fontSize: 18,
   },
+  headerTitleAlign: 'center',
+  headerLeft: () => <CustomHeaderBackButton />,
   animation: 'slide_from_right',
 };
 

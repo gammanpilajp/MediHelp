@@ -41,13 +41,22 @@ axiosInstance.interceptors.request.use(
   }
 );
 
+let logoutCallback = null;
+
+export const registerLogoutCallback = (cb) => {
+  logoutCallback = cb;
+};
+
 // Response interceptor for error handling
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      // Token expired or invalid - could trigger logout here
-      console.log('Unauthorized - token may have expired');
+      // Token expired or invalid - trigger logout
+      console.log('Unauthorized - token may have expired. Logging out...');
+      if (logoutCallback) {
+        logoutCallback();
+      }
     }
     return Promise.reject(error);
   }

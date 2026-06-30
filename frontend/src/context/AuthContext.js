@@ -1,6 +1,6 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import axiosInstance from '../api/axiosInstance';
+import axiosInstance, { registerLogoutCallback } from '../api/axiosInstance';
 
 const AuthContext = createContext();
 
@@ -14,6 +14,7 @@ export const AuthProvider = ({ children }) => {
   // Load token and user from AsyncStorage on app start
   useEffect(() => {
     loadStoredAuth();
+    registerLogoutCallback(logout);
   }, []);
 
   const loadStoredAuth = async () => {
