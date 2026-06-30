@@ -1,4 +1,4 @@
-GitHub Repository: https://github.com/<your-repo>/medihelp
+
 Group Number: WD-IT-47
 
 Member 1: IT24103214 – Weerakoon W.M.L.C – Doctor Profile Management
@@ -28,4 +28,4 @@ Frontend:
 - Backend: Node.js + Express.js
 - Database: MongoDB (MongoDB Atlas)
 - Authentication: JWT + bcrypt
-- File Upload: Multer
+
